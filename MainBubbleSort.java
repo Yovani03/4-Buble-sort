@@ -1,9 +1,12 @@
 import java.util.List;
+import java.util.Scanner;
 
 public class MainBubbleSort {
 
     public static void main(String[] args) {
-        System.out.println("Bubble Sort");
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Nombre archivo salida: ");
+        String nombre = scanner.nextLine();
 
         BubbleSort sorter = new BubbleSort();
         
@@ -14,5 +17,7 @@ public class MainBubbleSort {
         sorter.sort(lista);
         
         System.out.println("Ordenado: " + lista);
+        
+        sorter.escribirDatos("C:\\TrabajosGabriela\\4 Bubble Sort\\datosOrdenados\\" + nombre, lista);
     }
 }

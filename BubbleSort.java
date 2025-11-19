@@ -1,5 +1,7 @@
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -40,6 +42,19 @@ public class BubbleSort {
                     lista.set(j + 1, temp);
                 }
             }
+        }
+    }
+
+    public void escribirDatos(String rutaArchivo, List<Integer> lista) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(rutaArchivo))) {
+            for (int i = 0; i < lista.size(); i++) {
+                writer.write(Integer.toString(lista.get(i)));
+                if (i < lista.size() - 1) {
+                    writer.write(" ");
+                }
+            }
+        } catch (IOException e) {
+            System.out.println("Error al guardar");
         }
     }
 }
