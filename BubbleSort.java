@@ -18,9 +18,9 @@ public class BubbleSort {
                 }
             }
         } catch (IOException e) {
-            System.out.println("EROOOOOOOOOOR");
+            System.out.println("Error al leer archivo");
         } catch (NumberFormatException e) {
-            System.out.println("Nomas pon numeros");
+            System.out.println("Error dato no es numero");
         }
         
         return numeros;
@@ -31,5 +31,15 @@ public class BubbleSort {
     }
 
     public void sort(List<Integer> lista) {
+        int n = lista.size();
+        for (int i = 0; i < n - 1; i++) {
+            for (int j = 0; j < n - i - 1; j++) {
+                if (lista.get(j) > lista.get(j + 1)) {
+                    int temp = lista.get(j);
+                    lista.set(j, lista.get(j + 1));
+                    lista.set(j + 1, temp);
+                }
+            }
+        }
     }
 }
